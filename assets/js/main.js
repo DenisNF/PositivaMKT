@@ -11,9 +11,9 @@
   // (Google Ads → Metas → Conversões → abrir a ação → Configuração da tag → "Usar o Google Tag Manager" mostra o ID e o rótulo).
   // Enquanto tiver {{ }}, a conversão não é enviada.
   var CONVERSOES_ADS  = {
-    whatsapp: '{{AW_ID}}/{{ROTULO_WHATSAPP}}',   // principal: é a que a campanha otimiza
-    telefone: '{{AW_ID}}/{{ROTULO_TELEFONE}}',   // secundária: só observação
-    rota:     '{{AW_ID}}/{{ROTULO_ROTA}}'        // secundária: só observação
+    whatsapp: 'AW-18591927015/XElDCNqR5b4dEOeVqaFF',   // principal: é a que a campanha otimiza
+    telefone: 'AW-18591927015/5iw5CN2R5b4dEOeVqaFF',   // secundária: só observação
+    rota:     'AW-18591927015/-nanCNeR5b4dEOeVqaFF'        // secundária: só observação
   };
   // ===============================================
 
