@@ -172,7 +172,9 @@ section{padding:var(--espaco-secao) 0;position:relative}
 .estetica-foto::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:3px;background:var(--amarelo)}
 .grade-estetica{display:grid;gap:14px}
 .card.topico h3{font-size:clamp(1.45rem,4.4vw,1.85rem)}
-.arraste{display:none;margin:12px 0 0;font-size:.85rem;color:var(--texto-suave);text-align:center}
+/* Seta amarela logo abaixo da foto do 1º card de cada carrossel do celular — dá a entender
+   que dá pra arrastar pros lados, sem depender de rolar a tela pra ver o aviso */
+.seta-arraste{display:none}
 .estetica-extra{margin-top:30px}
 .extra-titulo{margin:0 0 12px;font:700 .8125rem/1 var(--fonte-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave)}
 .extra-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -189,18 +191,22 @@ section{padding:var(--espaco-secao) 0;position:relative}
 .extra-lista .outro svg{stroke:var(--texto-suave)}
 @media (min-width:720px){.extra-lista{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:719px){
-  .grade-estetica{grid-auto-flow:column;grid-auto-columns:94%;overflow-x:auto;scroll-snap-type:x mandatory;
+  .grade-estetica{grid-auto-flow:column;grid-auto-columns:90%;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
-  .arraste{display:block}
   .grade-estetica > .card{scroll-snap-align:start}
   /* Serviços: os 5 cards viram carrossel de arrastar no celular */
-  .grade{grid-auto-flow:column;grid-auto-columns:94%;overflow-x:auto;scroll-snap-type:x mandatory;
+  .grade{grid-auto-flow:column;grid-auto-columns:90%;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
   .grade > .card{scroll-snap-align:start}
   /* Foto maior e mais vertical no celular (antes/depois incluso): ela é o que prende a atenção.
      Repete a regra pro .card.menor porque a dele tem mais especificidade e ganharia sem isso. */
   .card-img,.card.menor .card-img{aspect-ratio:3/4}
+  .seta-arraste{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 0 0;
+    font:700 .8rem/1 var(--fonte-corpo);letter-spacing:.04em;color:var(--amarelo);
+    animation:seta-balanco 1.4s ease-in-out infinite}
 }
+@keyframes seta-balanco{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.seta-arraste{animation:none}}
 @media (min-width:720px){
   .estetica-head{grid-template-columns:1fr 1fr;gap:40px}
   .grade-estetica{grid-template-columns:repeat(6,1fr)}
