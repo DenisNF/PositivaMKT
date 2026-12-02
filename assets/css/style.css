@@ -197,8 +197,9 @@ section{padding:var(--espaco-secao) 0;position:relative}
   .grade{grid-auto-flow:column;grid-auto-columns:94%;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
   .grade > .card{scroll-snap-align:start}
-  /* Foto maior e mais vertical no celular (antes/depois incluso): ela é o que prende a atenção */
-  .card-img{aspect-ratio:3/4}
+  /* Foto maior e mais vertical no celular (antes/depois incluso): ela é o que prende a atenção.
+     Repete a regra pro .card.menor porque a dele tem mais especificidade e ganharia sem isso. */
+  .card-img,.card.menor .card-img{aspect-ratio:3/4}
 }
 @media (min-width:720px){
   .estetica-head{grid-template-columns:1fr 1fr;gap:40px}
