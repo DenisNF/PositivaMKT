@@ -197,6 +197,22 @@
   });
 
   if ('IntersectionObserver' in window) {
+    // Dentro de um carrossel (celular), o card seguinte só "espia" uma fatia na borda — nunca
+    // passa dos 12% de área visível que o item precisa pra revelar sozinho, e fica preto até
+    // a pessoa arrastar. Por isso esses cards revelam juntos, pelo carrossel inteiro, e não um
+    // a um; o resto da página (que não é carrossel) continua revelando item por item.
+    var SELETOR_CARROSSEL = '.grade, .grade-estetica, .avaliacoes';
+    var grupos = [];
+    var avulsos = [];
+    document.querySelectorAll('.revela').forEach(function (el) {
+      var carrossel = el.closest(SELETOR_CARROSSEL);
+      if (!carrossel) { avulsos.push(el); return; }
+      var grupo = null;
+      for (var g = 0; g < grupos.length; g++) { if (grupos[g].container === carrossel) { grupo = grupos[g]; break; } }
+      if (!grupo) { grupo = { container: carrossel, itens: [] }; grupos.push(grupo); }
+      grupo.itens.push(el);
+    });
+
     var obs = new IntersectionObserver(function (itens) {
       itens.forEach(function (i, n) {
         if (i.isIntersecting) {
@@ -205,7 +221,20 @@
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.revela').forEach(function (el) { obs.observe(el); });
+    avulsos.forEach(function (el) { obs.observe(el); });
+
+    var obsCarrossel = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var grupo = null;
+        for (var g = 0; g < grupos.length; g++) { if (grupos[g].container === e.target) { grupo = grupos[g]; break; } }
+        if (grupo) {
+          grupo.itens.forEach(function (el, n) { setTimeout(function () { el.classList.add('visivel'); }, n * 70); });
+        }
+        obsCarrossel.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    grupos.forEach(function (grupo) { obsCarrossel.observe(grupo.container); });
   } else {
     document.querySelectorAll('.revela').forEach(function (el) { el.classList.add('visivel'); });
   }
