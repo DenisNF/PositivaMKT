@@ -189,14 +189,16 @@ section{padding:var(--espaco-secao) 0;position:relative}
 .extra-lista .outro svg{stroke:var(--texto-suave)}
 @media (min-width:720px){.extra-lista{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:719px){
-  .grade-estetica{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;
+  .grade-estetica{grid-auto-flow:column;grid-auto-columns:94%;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
   .arraste{display:block}
   .grade-estetica > .card{scroll-snap-align:start}
   /* Serviços: os 5 cards viram carrossel de arrastar no celular */
-  .grade{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;
+  .grade{grid-auto-flow:column;grid-auto-columns:94%;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px}
   .grade > .card{scroll-snap-align:start}
+  /* Foto maior e mais vertical no celular (antes/depois incluso): ela é o que prende a atenção */
+  .card-img{aspect-ratio:3/4}
 }
 @media (min-width:720px){
   .estetica-head{grid-template-columns:1fr 1fr;gap:40px}
@@ -235,10 +237,13 @@ section{padding:var(--espaco-secao) 0;position:relative}
   background:transparent;border:0;padding:.75em 1.05em;min-height:44px;cursor:pointer}
 .ad-troca button[aria-pressed="true"]{background:var(--amarelo);color:var(--preto)}
 .ad-troca button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* Toggle Antes/Depois mais discreto no celular, pra não tapar a foto */
+@media (max-width:719px){
+  .ad-troca button{padding:.5em .75em;font-size:.7rem;letter-spacing:.03em;min-height:40px}
+}
 .card .num{z-index:2;-webkit-text-stroke:1px rgba(249,237,32,.8);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.loja-fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
+.loja-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .loja-fotos figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--linha)}
-.loja-fotos .loja-fachada{grid-row:1 / span 2;aspect-ratio:auto}
 .loja-fotos figcaption{position:absolute;left:0;bottom:12px;background:var(--amarelo);color:var(--preto);
   font:700 .8125rem/1 var(--fonte-corpo);letter-spacing:.12em;text-transform:uppercase;padding:.55em .75em}
 .loja-fotos img{width:100%;height:100%;object-fit:cover}
@@ -275,6 +280,14 @@ section{padding:var(--espaco-secao) 0;position:relative}
 .card ul{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .card li{font-size:.85rem;font-weight:600;padding:.3em .65em;border:1px solid var(--linha);background:var(--grafite-2)}
 .card .btn{margin-top:auto;align-self:flex-start;min-height:48px;font-size:.88rem;padding:.75em 1.15em}
+/* "Ver detalhes": esconde a lista de itens até o clique, pra não variar a altura do card */
+.card-lista{margin:0}
+.card-lista summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;
+  color:var(--amarelo);font:700 .8125rem/1 var(--fonte-corpo);letter-spacing:.06em;text-transform:uppercase}
+.card-lista summary::-webkit-details-marker{display:none}
+.card-lista summary::after{content:"+";font:400 1.3rem/1 var(--fonte-titulo);color:var(--amarelo)}
+.card-lista[open] summary::after{content:"–"}
+.card-lista[open] ul{margin-top:6px}
 @media (min-width:720px){
   .grade{grid-template-columns:repeat(6,1fr)}
   .card{grid-column:span 3}
