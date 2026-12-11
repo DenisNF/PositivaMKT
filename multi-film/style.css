@@ -134,8 +134,8 @@ img { max-width: 100%; }
   .m-arrow.mn1,.i-arrow.in1{display:flex !important}
 
   /* selos: no celular voltam a um tamanho proporcional e posição fixa no canto, sem invadir texto/foto (os tamanhos de hoje foram calibrados pro desktop) */
-  .badge{width:104px !important;height:104px !important;top:-12px !important;left:auto !important;right:10px !important}
-  .badge-txt{font:800 8px/1.15 Barlow,sans-serif !important;letter-spacing:.2px !important;padding:0 16px !important}
+  .badge{width:118px !important;height:118px !important;top:-14px !important;left:auto !important;right:10px !important}
+  .badge-txt{font:800 9px/1.15 Barlow,sans-serif !important;letter-spacing:.2px !important;padding:0 19px !important}
   .sec-insul .badge{left:10px !important;right:auto !important}
 }
 
