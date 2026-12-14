@@ -3,11 +3,10 @@
 
   // GA4: propriedade dedicada "Positiva Multimídia e Insulfilm" (conta Positiva Som,
   // 417307557), Measurement ID G-P24QW04LLQ já aplicado no index.html.
-  // Falta preencher o label da conversão dedicada no Google Ads ("Clique WhatsApp -
-  // Multimídia Insulfilm") — enquanto fica vazio, o evento GA4 já é enviado, só a
-  // conversão de Ads não dispara.
-  var CONVERSAO_ADS_WHATSAPP = ""; // {{CONVERSION_LABEL_WPP_MULTIFILM}}
-  var ADS_ACCOUNT_ID = "AW-18591927015";
+  // Conversão do Ads "Clique WhatsApp - Multimídia Insulfilm" criada em 14/12/2026
+  // direto em cima do evento clique_whatsapp do GA4 (propriedade já vinculada à
+  // conta de Ads) — não usa label de conversão, não precisa de nenhum código extra
+  // aqui além do evento GA4 abaixo.
 
   function getOrigem() {
     var params = new URLSearchParams(window.location.search);
@@ -24,17 +23,28 @@
       origem: ORIGEM,
       pagina: "multi-film"
     });
-    if (CONVERSAO_ADS_WHATSAPP) {
-      gtag("event", "conversion", {
-        send_to: ADS_ACCOUNT_ID + "/" + CONVERSAO_ADS_WHATSAPP
-      });
-    }
+  }
+
+  // Clique no endereço/Maps: evento GA4 apenas para entender interesse, nunca uma
+  // conversão de Ads (decisão de 11/12/2026, ver 05-campanha-multimidia-regional.md).
+  function trackEndereco(local) {
+    if (typeof gtag !== "function") return;
+    gtag("event", "clique_endereco", {
+      local: local,
+      origem: ORIGEM,
+      pagina: "multi-film"
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-botao]").forEach(function (link) {
       link.addEventListener("click", function () {
         trackClick(link.getAttribute("data-botao"));
+      });
+    });
+    document.querySelectorAll("[data-endereco]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        trackEndereco(link.getAttribute("data-endereco"));
       });
     });
   });
