@@ -1,10 +1,11 @@
 (function () {
   "use strict";
 
-  // Preencher com o Measurement ID de GA4 dedicado desta campanha (criar um Fluxo de
-  // Dados próprio na propriedade 565623483 para multi-film.positivasom.com.br) e com o
-  // label da conversão dedicada no Google Ads — enquanto ficam vazios, o evento GA4
-  // ainda é enviado, só a conversão de Ads não dispara.
+  // GA4: propriedade dedicada "Positiva Multimídia e Insulfilm" (conta Positiva Som,
+  // 417307557), Measurement ID G-P24QW04LLQ já aplicado no index.html.
+  // Falta preencher o label da conversão dedicada no Google Ads ("Clique WhatsApp -
+  // Multimídia Insulfilm") — enquanto fica vazio, o evento GA4 já é enviado, só a
+  // conversão de Ads não dispara.
   var CONVERSAO_ADS_WHATSAPP = ""; // {{CONVERSION_LABEL_WPP_MULTIFILM}}
   var ADS_ACCOUNT_ID = "AW-18591927015";
 
