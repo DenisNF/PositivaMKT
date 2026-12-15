@@ -16,6 +16,24 @@
   }
   var ORIGEM = getOrigem();
 
+  // De onde veio o contato: vira uma frase natural na mensagem do WhatsApp (sem
+  // código), igual à LP principal. Campanha é só Google Ads (decisão de 04/11 e
+  // 07/12), então qualquer origem identificada (gclid ou ?o=) é tratada como
+  // vinda do Google; "direto" é quem chegou sem nenhum sinal de anúncio.
+  var FRASE_BASE = "Vim pela página de Multimídia e Insulfilm";
+  var FRASE_ORIGEM = ORIGEM === "direto" ? FRASE_BASE : "Vi o anúncio da Positiva no Google";
+
+  function aplicarOrigemNosLinks() {
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
+      var url;
+      try { url = new URL(link.getAttribute("href")); } catch (e) { return; }
+      var texto = url.searchParams.get("text");
+      if (!texto || texto.indexOf(FRASE_BASE) === -1) return;
+      url.searchParams.set("text", texto.replace(FRASE_BASE, FRASE_ORIGEM));
+      link.setAttribute("href", url.toString());
+    });
+  }
+
   function trackClick(botao) {
     if (typeof gtag !== "function") return;
     gtag("event", "clique_whatsapp", {
@@ -37,6 +55,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    aplicarOrigemNosLinks();
     document.querySelectorAll("[data-botao]").forEach(function (link) {
       link.addEventListener("click", function () {
         trackClick(link.getAttribute("data-botao"));
